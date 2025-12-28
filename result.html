@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Semester Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#005aa7;
+    --secondary:#00c6ff;
+    --dark:#002147;
+    --bg:#f4f7fb;
+    --glass:rgba(255,255,255,0.92);
+    --success:#1e9b55;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    background:
+        radial-gradient(circle at top left,#e8f2ff,transparent 40%),
+        radial-gradient(circle at bottom right,#e8fff4,transparent 40%),
+        var(--bg);
+    color:#333;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,var(--primary),var(--dark));
+    color:white;
+    padding:18px 30px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+.logo img{
+    width: 100px;
+            background: white;
+            border-radius: 6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:26px;
+    letter-spacing:.5px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:white;
+    padding:10px 22px;
+    border-radius:30px;
+    border:2px solid rgba(255,255,255,.85);
+    font-weight:600;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--dark);
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    max-width:1250px;
+    margin:45px auto;
+    padding:0 20px;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    border-radius:26px;
+    box-shadow:0 30px 70px rgba(0,0,0,.15);
+    padding:35px;
+    animation:fadeUp .6s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ================= STUDENT INFO ================= */
+.info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.info div{
+    background:#f1f6fb;
+    padding:14px 18px;
+    border-radius:16px;
+    font-weight:600;
+    box-shadow:inset 0 0 0 1px #e2e8f0;
+}
+
+/* ================= TABLE ================= */
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+}
+
+thead{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+}
+
+th,td{
+    padding:13px;
+    border:1px solid #dfe6ef;
+    text-align:center;
+    font-size:14px;
+}
+
+tbody tr:nth-child(even){
+    background:#f7f9fc;
+}
+
+tbody tr:hover{
+    background:#eaf3ff;
+}
+
+td:first-child{
+    font-weight:600;
+}
+
+/* ================= SGPA BOX ================= */
+.sgpa-box{
+    margin-top:35px;
+    background:linear-gradient(135deg,#e7f7ed,#f0fff6);
+    border-left:7px solid var(--success);
+    padding:22px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.sgpa-box h2{
+    color:var(--success);
+    font-size:30px;
+}
+
+.sgpa-box p{
+    margin-top:6px;
+    font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    margin-top:50px;
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:18px;
+}
+
+footer span{
+    color:var(--secondary);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="GLS University Logo">
+    </div>
+
+    <h1>Semester Result</h1>
+
+    <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+<div class="card">
+
+    <!-- STUDENT DETAILS -->
+    <div class="info">
+        <div>Name: <strong>Jiya Prajapati</strong></div>
+        <div>Student ID: <strong>B24CSE049</strong></div>
+        <div>Program: <strong>B.Tech (CSE)</strong></div>
+        <div>Semester: <strong>3</strong></div>
+    </div>
+
+    <!-- RESULT TABLE -->
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Subject Name</th>
+                <th>Credits</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>GP</th>
+                <th>Credits × GP</th>
+            </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+    </table>
+    </div>
+
+    <!-- SGPA -->
+    <div class="sgpa-box">
+        <h2>SGPA: <span id="sgpa"></span></h2>
+        <p>Status: PASS ✔</p>
+    </div>
+
+</div>
+</div>
+
+<footer>
+    © 2025 <span>GLS University</span> | Student ERP System
+</footer>
+
+<script>
+const subjects=[
+ {c:"2601301",n:"Discrete Mathematics (DM)",cr:4,m:82},
+ {c:"2601302",n:"Object Oriented Computer Programming (OOCP)",cr:4,m:78},
+ {c:"2601303",n:"Object Oriented Computer Programming Lab (OOCPL)",cr:2,m:86},
+ {c:"2601304",n:"Operating Systems (OS)",cr:4,m:74},
+ {c:"2601305",n:"Linux Scripting (LS)",cr:4,m:81},
+ {c:"2601306",n:"Design & Analysis of Algorithms (DAA)",cr:4,m:69},
+ {c:"2601307",n:"MOOC – Core Java",cr:2,m:88},
+ {c:"2602301",n:"Economics for Engineers (EE)",cr:3,m:72},
+ {c:"2602302",n:"Technical English (TE)",cr:3,m:76}
+];
+
+function grade(m){
+ if(m>=90)return["O",10];
+ if(m>=80)return["A+",9];
+ if(m>=70)return["A",8];
+ if(m>=60)return["B+",7];
+ if(m>=50)return["B",6];
+ return["F",0];
+}
+
+let tc=0,tp=0;
+const tb=document.getElementById("resultBody");
+
+subjects.forEach(s=>{
+ const[g,gp]=grade(s.m);
+ const cp=s.cr*gp;
+ tc+=s.cr; tp+=cp;
+ tb.innerHTML+=`
+ <tr>
+  <td>${s.c}</td>
+  <td>${s.n}</td>
+  <td>${s.cr}</td>
+  <td>${s.m}</td>
+  <td>${g}</td>
+  <td>${gp}</td>
+  <td>${cp}</td>
+ </tr>`;
+});
+
+document.getElementById("sgpa").innerText=(tp/tc).toFixed(2);
+</script>
+
+</body>
+</html>

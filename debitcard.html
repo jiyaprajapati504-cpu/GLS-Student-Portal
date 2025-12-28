@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLS University | Debit Card Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#eef2f7,#f8fbff);
+            color:#333;
+        }
+
+        /* ================= HEADER ================= */
+        header{
+            background: linear-gradient(135deg,#002147,#005aa7);
+            padding:14px 30px;
+            color:white;
+            display:grid;
+            grid-template-columns:auto 1fr auto;
+            align-items:center;
+        }
+
+        header img{
+            width: 100px;
+            background: white;
+            
+        }
+
+        header h1{
+            text-align:center;
+            font-size:22px;
+        }
+
+        .back-btn{
+            border:1.5px solid white;
+            background:transparent;
+            color:white;
+            padding:7px 18px;
+            border-radius:20px;
+            cursor:pointer;
+        }
+
+        .back-btn:hover{
+            background:white;
+            color:#002147;
+        }
+
+        /* ================= CONTAINER ================= */
+        .container{
+            max-width:800px;
+            margin:50px auto;
+            background:white;
+            padding:45px;
+            border-radius:24px;
+            box-shadow:0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .container h2{
+            text-align:center;
+            font-size:28px;
+            color:#002147;
+            margin-bottom:10px;
+            text-decoration:underline;
+            text-underline-offset:6px;
+        }
+
+        .amount{
+            text-align:center;
+            font-size:22px;
+            font-weight:600;
+            color:#28a745;
+            margin-bottom:35px;
+        }
+
+        /* ================= CARD PREVIEW ================= */
+        .card-preview{
+            background: linear-gradient(135deg,#1b73c8,#00aaff);
+            color:white;
+            padding:25px;
+            border-radius:18px;
+            margin-bottom:35px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .card-preview p{
+            margin-bottom:10px;
+            letter-spacing:2px;
+        }
+
+        .card-preview .row{
+            display:flex;
+            justify-content:space-between;
+            font-size:14px;
+            opacity:0.9;
+        }
+
+        /* ================= FORM ================= */
+        form{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:25px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .form-group label{
+            font-size:14px;
+            margin-bottom:6px;
+            color:#555;
+        }
+
+        .form-group input,
+        .form-group select{
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            font-size:14px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus{
+            border-color:#005aa7;
+            box-shadow:0 0 0 2px rgba(0,90,167,0.15);
+        }
+
+        .full{
+            grid-column:1 / -1;
+        }
+
+        /* ================= PAY BUTTON ================= */
+        .pay-btn{
+            grid-column:1 / -1;
+            background: linear-gradient(135deg,#28a745,#34d058);
+            color:white;
+            padding:16px;
+            font-size:18px;
+            border:none;
+            border-radius:30px;
+            cursor:pointer;
+            margin-top:20px;
+        }
+
+        .pay-btn:hover{
+            box-shadow:0 12px 28px rgba(40,167,69,0.4);
+        }
+
+        /* ================= SECURITY NOTE ================= */
+        .secure-note{
+            margin-top:25px;
+            text-align:center;
+            font-size:14px;
+            color:#666;
+        }
+
+        footer{
+            margin-top:50px;
+            background:#002147;
+            color:white;
+            text-align:center;
+            padding:16px;
+            font-size:14px;
+        }
+
+        footer span{
+            color:#00c6ff;
+        }
+
+        @media(max-width:700px){
+            form{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS Logo">
+    <h1>Debit Card Payment</h1>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</header>
+
+<div class="container">
+
+    <h2>Pay Using Debit Card</h2>
+
+    <div class="amount">
+        Amount Payable: ₹1,58,500
+    </div>
+
+    <div class="card-preview">
+        <p>XXXX XXXX XXXX XXXX</p>
+        <div class="row">
+            <span>CARD HOLDER</span>
+            <span>MM / YY</span>
+        </div>
+    </div>
+
+    <form>
+
+        <div class="form-group full">
+            <label>Debit Card Number</label>
+            <input type="text"
+                   placeholder="Enter 16-digit card number"
+                   pattern="[0-9]{16}"
+                   maxlength="16"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Expiry Month</label>
+            <select required>
+                <option value="">MM</option>
+                <option>01</option><option>02</option><option>03</option>
+                <option>04</option><option>05</option><option>06</option>
+                <option>07</option><option>08</option><option>09</option>
+                <option>10</option><option>11</option><option>12</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Expiry Year</label>
+            <select required>
+                <option value="">YY</option>
+                <option>25</option><option>26</option><option>27</option>
+                <option>28</option><option>29</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>CVV</label>
+            <input type="password"
+                   placeholder="CVV"
+                   pattern="[0-9]{3}"
+                   maxlength="3"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Card Holder Name</label>
+            <input type="text"
+                   placeholder="Name on card"
+                   required>
+        </div>
+
+        <button type="button" class="pay-btn" onclick="processCardPayment(this)">
+Pay ₹1,58,500
+</button>
+
+
+
+    </form>
+
+    <div class="secure-note">
+        🔒 All card details are mandatory and securely encrypted.
+    </div>
+
+</div>
+
+<footer>
+    © 2025 <span>GLS University</span> | Secure Debit Card Payment
+</footer>
+
+<script>
+    function goBack(){
+        window.location.href = "paynow1.html";
+    }
+</script>
+<script>
+function processCardPayment(btn){
+    if(!confirm("Confirm Debit Card payment of ₹1,58,500?")){
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Authorizing Card...";
+
+    setTimeout(()=>{
+        window.location.href="final.html";
+    },3000);
+}
+</script>
+
+
+</body>
+</html>

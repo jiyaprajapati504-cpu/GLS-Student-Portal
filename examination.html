@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Examination Guidelines</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#002147;
+    --secondary:#005aa7;
+    --bg:#f2f4f8;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    background:var(--primary);
+    color:white;
+    padding:16px 32px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width: 100px;
+            background: white;
+            border-radius: 6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:21px;
+    font-weight:600;
+}
+
+.back-btn{
+    font-size:14px;
+    padding:7px 16px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,.65);
+    color:white;
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* PAGE */
+.page{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 24px;
+}
+
+/* TITLE */
+.page-title{
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.page-subtitle{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:30px;
+}
+
+/* CARD */
+.card{
+    background:var(--card);
+    border-radius:14px;
+    border:1px solid var(--border);
+    box-shadow:0 12px 28px rgba(0,0,0,.06);
+    margin-bottom:28px;
+}
+
+.card-header{
+    padding:18px 26px;
+    border-bottom:1px solid var(--border);
+    font-size:17px;
+    font-weight:600;
+    color:var(--primary);
+    background:#f9fbfe;
+}
+
+.card-body{
+    padding:26px;
+    font-size:14.5px;
+    line-height:1.8;
+    color:#374151;
+}
+
+.card-body ul{
+    padding-left:20px;
+    margin-top:10px;
+}
+
+.card-body li{
+    margin-bottom:8px;
+}
+
+/* HIGHLIGHT BOX */
+.notice{
+    background:#fffbe6;
+    border-left:5px solid #f4c430;
+    padding:18px 22px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .page-title{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS University">
+    <h1>Examination Guidelines</h1>
+    <a href="downloads.html" class="back-btn">Back to Downloads</a>
+</header>
+
+<div class="page">
+
+    <div class="page-title">GLS University Examination Guidelines</div>
+    <div class="page-subtitle">
+        Applicable to all undergraduate and postgraduate programs
+    </div>
+
+    <!-- IMPORTANT NOTICE -->
+    <div class="card">
+        <div class="card-body notice">
+            Students are required to read and strictly follow all examination
+            rules and regulations issued by GLS University. Failure to comply
+            may result in disciplinary action.
+        </div>
+    </div>
+
+    <!-- GENERAL RULES -->
+    <div class="card">
+        <div class="card-header">1. General Examination Rules</div>
+        <div class="card-body">
+            <ul>
+                <li>Students must carry a valid university ID card during examinations.</li>
+                <li>Entry to the examination hall is permitted only 30 minutes before the exam.</li>
+                <li>Students arriving more than 15 minutes late may not be allowed to appear.</li>
+                <li>Use of unfair means is strictly prohibited.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="card">
+        <div class="card-header">2. Attendance Requirements</div>
+        <div class="card-body">
+            Students must maintain a minimum of <strong>70% attendance</strong>
+            in each subject to be eligible for end-semester examinations.
+        </div>
+    </div>
+
+    <!-- EXAM CONDUCT -->
+    <div class="card">
+        <div class="card-header">3. Conduct During Examination</div>
+        <div class="card-body">
+            <ul>
+                <li>Mobile phones, smart watches, and electronic gadgets are not allowed.</li>
+                <li>Students must sit according to the seating arrangement displayed.</li>
+                <li>Any misconduct will be reported to the Examination Committee.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- EVALUATION -->
+    <div class="card">
+        <div class="card-header">4. Evaluation & Result Declaration</div>
+        <div class="card-body">
+            Answer sheets are evaluated by qualified examiners. Results will
+            be declared on the official student portal. Requests for re-evaluation
+            must be submitted within the stipulated time.
+        </div>
+    </div>
+
+    <!-- MALPRACTICE -->
+    <div class="card">
+        <div class="card-header">5. Unfair Means & Malpractice</div>
+        <div class="card-body">
+            Any student found using unfair means shall be penalized as per
+            university rules, which may include cancellation of examination
+            or suspension.
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card">
+        <div class="card-header">6. Examination Cell Contact</div>
+        <div class="card-body">
+            For any examination-related queries, students may contact the
+            Examination Cell through the official university communication
+            channels.
+        </div>
+    </div>
+
+</div>
+
+<footer>
+© 2025 GLS University | Student Portal
+</footer>
+
+</body>
+</html>

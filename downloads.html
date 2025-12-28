@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Download Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#002147;
+    --secondary:#005aa7;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", system-ui, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    padding:16px 30px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width:100px;
+    background:white;
+    border-radius:6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:22px;
+}
+
+.back-btn{
+    border:1.5px solid white;
+    background:transparent;
+    color:white;
+    padding:7px 18px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* ================= PAGE ================= */
+.page{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 24px 60px;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:600;
+}
+
+.page-subtitle{
+    font-size:14px;
+    color:var(--muted);
+    margin:6px 0 20px;
+}
+
+/* ================= NOTICE ================= */
+.notice{
+    background:#fffbe6;
+    border-left:6px solid #f59e0b;
+    padding:16px 22px;
+    border-radius:12px;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+/* ================= GRID ================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:28px;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+
+.card-header{
+    padding:18px 22px;
+    font-weight:600;
+    color:var(--primary);
+    border-bottom:1px solid var(--border);
+    background:#f9fbfe;
+}
+
+.card-body{
+    padding:20px 22px;
+}
+
+/* ================= DOWNLOAD ITEM ================= */
+.item{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:14px;
+    align-items:center;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:14px;
+    background:white;
+    transition:.25s;
+}
+
+.item:hover{
+    background:#f6f9ff;
+}
+
+.icon{
+    font-size:26px;
+}
+
+.meta h4{
+    font-size:15px;
+    margin-bottom:3px;
+}
+
+.meta p{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.4;
+}
+
+.download-btn{
+    padding:8px 20px;
+    border-radius:20px;
+    border:none;
+    background:var(--secondary);
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.download-btn:hover{
+    background:#003a73;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    header{
+        grid-template-columns:1fr;
+        gap:10px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS University">
+    <h1>Download Center</h1>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</header>
+
+<div class="page">
+
+    <div class="page-title">Academic Downloads</div>
+    <div class="page-subtitle">
+        Access official academic and administrative documents
+    </div>
+
+    <div class="notice">
+        ⚠️ <strong>Important:</strong> All documents are official and for academic use only.
+        Unauthorized sharing or modification may lead to disciplinary action.
+    </div>
+
+    <div class="grid">
+
+        <!-- EXAMINATION -->
+        <div class="card">
+            <div class="card-header">📘 Examination Documents</div>
+            <div class="card-body">
+
+                <div class="item">
+                    <div class="icon">📄</div>
+                    <div class="meta">
+                        <h4>End Semester Examination Guidelines</h4>
+                        <p>PDF • 245 KB • Issued by Exam Cell<br>Uploaded: Feb 2025</p>
+                    </div>
+                    <button class="download-btn"
+                        onclick="downloadFile('examination.html')">
+                        Download
+                    </button>
+                </div>
+
+                <div class="item">
+                    <div class="icon">📄</div>
+                    <div class="meta">
+                        <h4>Semester Result</h4>
+                        <p>PDF • 310 KB • Exam Cell<br>Uploaded: March 2025</p>
+                    </div>
+                    <button class="download-btn"
+                        onclick="downloadFile('result.html')">
+                        Download
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FEES -->
+        <div class="card">
+            <div class="card-header">🧾 Fee Receipts</div>
+            <div class="card-body">
+
+                <div class="item">
+                    <div class="icon">🧾</div>
+                    <div class="meta">
+                        <h4>Semester 1 Fee Receipt</h4>
+                        <p>PDF • 180 KB • Accounts Dept<br>Paid: July 2024</p>
+                    </div>
+                    <button class="download-btn"
+                        onclick="downloadFile('receipt-sem1.html')">
+                        Download
+                    </button>
+                </div>
+
+                <div class="item">
+                    <div class="icon">🧾</div>
+                    <div class="meta">
+                        <h4>Semester 2 Fee Receipt</h4>
+                        <p>PDF • 185 KB • Accounts Dept<br>Paid: Jan 2025</p>
+                    </div>
+                    <button class="download-btn"
+                        onclick="downloadFile('receipt-sem2.html')">
+                        Download
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CIRCULARS -->
+        <div class="card">
+            <div class="card-header">📢 University Circulars</div>
+            <div class="card-body">
+
+                <div class="item">
+                    <div class="icon">📢</div>
+                    <div class="meta">
+                        <h4>Internal & End Semester Guidelines</h4>
+                        <p>PDF • 210 KB • Admin Dept<br>Uploaded: Dec 2025</p>
+                    </div>
+                    <button class="download-btn"
+                        onclick="downloadFile('guidlines.html')">
+                        Download
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2025 GLS University | Student Portal
+</footer>
+
+<script>
+function goBack(){
+    window.location.href = "dashboard.html";
+}
+
+function downloadFile(file){
+    const confirmDownload = confirm(
+        "Do you want to download this document?\n\nFile: " + file
+    );
+    if(confirmDownload){
+        window.location.href = file;
+    }
+}
+</script>
+
+</body>
+</html>

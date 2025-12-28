@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | University Circulars</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#002147;
+    --secondary:#005aa7;
+    --bg:#f1f4f9;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --badge:#e8f1ff;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    background:var(--primary);
+    color:white;
+    padding:16px 32px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+   width: 100px;
+            background: white;
+            border-radius: 6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:21px;
+    font-weight:600;
+}
+
+.back-btn{
+    font-size:14px;
+    padding:7px 16px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,.65);
+    color:white;
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* PAGE */
+.page{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 24px;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.page-subtitle{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:30px;
+}
+
+/* TABLE CARD */
+.table-card{
+    background:var(--card);
+    border-radius:14px;
+    border:1px solid var(--border);
+    box-shadow:0 12px 28px rgba(0,0,0,.06);
+    overflow:hidden;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#f9fbfe;
+}
+
+th, td{
+    padding:16px 18px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    text-align:left;
+}
+
+th{
+    font-weight:600;
+    color:var(--primary);
+}
+
+tbody tr:hover{
+    background:#f6f9ff;
+}
+
+/* BADGES */
+.badge{
+    padding:4px 10px;
+    font-size:12px;
+    font-weight:600;
+    border-radius:20px;
+    background:var(--badge);
+    color:var(--secondary);
+}
+
+/* ACTION BUTTONS */
+.action-btn{
+    padding:6px 14px;
+    font-size:13px;
+    font-weight:600;
+    border-radius:6px;
+    text-decoration:none;
+    background:var(--secondary);
+    color:white;
+    margin-right:6px;
+}
+
+.action-btn.secondary{
+    background:#e9edf5;
+    color:var(--primary);
+    border:1px solid var(--border);
+}
+
+.action-btn:hover{
+    opacity:.9;
+}
+
+/* INFO PANEL */
+.info{
+    margin-top:26px;
+    padding:22px 26px;
+    background:var(--card);
+    border-radius:14px;
+    border:1px solid var(--border);
+}
+
+.info h3{
+    font-size:16px;
+    margin-bottom:8px;
+    color:var(--primary);
+}
+
+.info p{
+    font-size:14px;
+    color:#444;
+    line-height:1.7;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    table{
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS University">
+    <h1>University Circulars</h1>
+    <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+</header>
+
+<div class="page">
+
+    <div class="page-title">Official Circulars</div>
+    <div class="page-subtitle">
+        Latest academic, examination, and administrative circulars issued by GLS University.
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Circular No.</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GLSU/EXAM/2025/014</td>
+                    <td>End Semester Examination Schedule – Sem IV</td>
+                    <td>Examination</td>
+                    <td>08 Apr 2026</td>
+                    <td><span class="badge">New</span></td>
+                    <td>
+                        <a href="end-sem-schedule.html" class="action-btn">View</a>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td>GLSU/ACAD/2025/009</td>
+                    <td>Academic Calendar for AY 2025–26</td>
+                    <td>Academic</td>
+                    <td>05 Mar 2025</td>
+                    <td><span class="badge">Active</span></td>
+                    <td>
+                        <a href="calender.html" class="action-btn">View</a>
+                       
+                    </td>
+                </tr>
+                <tr>
+                    <td>GLSU/GEN/2025/006</td>
+                    <td>Guidelines for Internal Assessment Submission</td>
+                    <td>General</td>
+                    <td>26 Feb 2025</td>
+                    <td><span class="badge">Active</span></td>
+                    <td>
+                        <a href="guidlines.html" class="action-btn">View</a>
+                        
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info">
+        <h3>Important Note</h3>
+        <p>
+            Students are advised to regularly check this section for official circulars.
+            All instructions mentioned in circulars are mandatory and issued by
+            the competent authority of GLS University.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+© 2025 GLS University | Student Portal
+</footer>
+
+</body>
+</html>

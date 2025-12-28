@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Student Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,#002147,#005aa7);
+    padding:14px 30px;
+    color:white;
+    display:grid;
+    grid-template-columns:auto auto 1fr auto;
+    align-items:center;
+    gap:15px;
+}
+
+.menu-btn{
+    font-size:22px;
+    cursor:pointer;
+    padding:6px 10px;
+    border-radius:6px;
+}
+
+.menu-btn:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+header img{
+    width:95px;
+    background:white;
+    border-radius:6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:22px;
+    font-weight:600;
+}
+
+.logout-btn{
+    border:1.5px solid white;
+    background:transparent;
+    color:white;
+    padding:12px 30px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    background:white;
+    color:#002147;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:260px;
+    height:100%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,0.25);
+    padding:25px 20px;
+    transition:0.4s ease;
+    z-index:1000;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.sidebar h2{
+    font-size:20px;
+    margin-bottom:20px;
+    color:#002147;
+}
+
+.menu-item{
+    padding:12px 14px;
+    border-radius:10px;
+    margin-bottom:8px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:0.3s;
+}
+
+.menu-item:hover{
+    background:#eef3fb;
+    transform:translateX(5px);
+}
+
+/* OVERLAY */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    display:none;
+    z-index:900;
+}
+
+.overlay.active{
+    display:block;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard{
+    padding:35px;
+}
+
+.welcome{
+    margin-bottom:25px;
+}
+
+.welcome h2{
+    font-size:26px;
+    margin-bottom:6px;
+}
+
+.welcome p{
+    color:#666;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.4s ease;
+    cursor:pointer;
+    position:relative;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,#005aa7,#00c6ff);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.15);
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+    line-height:1.5;
+}
+
+/* ================= ABOUT ================= */
+.about{
+    margin-top:55px;
+    background:white;
+    padding:35px 40px;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+}
+
+.about h2{
+    font-size:26px;
+    margin-bottom:15px;
+    color:#002147;
+    text-decoration:underline;
+}
+
+.about p{
+    font-size:15px;
+    color:#444;
+    line-height:1.8;
+    text-align:justify;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    margin-top:50px;
+    background:#002147;
+    color:white;
+    text-align:center;
+    padding:16px;
+    font-size:14px;
+}
+
+footer span{
+    color:#00c6ff;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .cards{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:600px){
+    .cards{grid-template-columns:1fr;}
+    header h1{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h2>Quick Menu</h2>
+
+    <div class="menu-item" onclick="go('leave.html')">
+        📝 Leave Application
+    </div>
+
+    <div class="menu-item" onclick="go('grievance.html')">
+        📩 Grievance / Complaint
+    </div>
+
+    <div class="menu-item" onclick="go('downloads.html')">
+        📥 Download Center
+    </div>
+
+
+    <div class="menu-item" onclick="go('circulars.html')">
+        📢 University Circulars
+    </div>
+
+    <div class="menu-item" onclick="go('settings.html')">
+        ⚙️ Account Settings
+    </div>
+
+    <div class="menu-item" onclick="logout()">
+        🚪 Logout
+    </div>
+</div>
+
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- HEADER -->
+<header>
+    <div class="menu-btn" onclick="openMenu()">☰</div>
+    <img src="logo.png" alt="GLS Logo">
+    <h1>GLS University</h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+<div class="welcome">
+    <h2>Student Dashboard</h2>
+    <p>Manage your academic and administrative activities</p>
+</div>
+
+<div class="cards">
+    <div class="card" onclick="go('profile.html')">
+        <h3>👤 Profile</h3>
+        <p>View and update your personal, academic, and contact details.</p>
+    </div>
+
+    <div class="card" onclick="go('attendance.html')">
+        <h3>📊 Attendance</h3>
+        <p>Monitor subject-wise attendance and overall percentage.</p>
+    </div>
+
+    <div class="card" onclick="go('syllabus.html')">
+        <h3>📘 Syllabus</h3>
+        <p>Access detailed syllabus and curriculum for each subject.</p>
+    </div>
+
+    <div class="card" onclick="go('result.html')">
+        <h3>📄 Result</h3>
+        <p>View semester-wise examination results and grades.</p>
+    </div>
+
+    <div class="card" onclick="go('payfees.html')">
+        <h3>💳 Pay Fees</h3>
+        <p>Pay academic and semester fees securely online.</p>
+    </div>
+
+    <div class="card" onclick="go('timetable.html')">
+        <h3>📅 Time Table</h3>
+        <p>View your weekly class schedule and lecture timings.</p>
+    </div>
+</div>
+
+<div class="about">
+    <h2>About GLS University</h2>
+    <p>
+        GLS University, Ahmedabad, is a premier institution dedicated to excellence in
+        higher education. The university emphasizes academic integrity, innovation,
+        research-oriented learning, and ethical values. With industry-aligned programs
+        and modern infrastructure, GLS University nurtures students to become
+        skilled professionals and responsible global citizens.
+    </p>
+</div>
+
+</div>
+
+<footer>
+© 2025 <span>GLS University</span> | Student Portal
+</footer>
+
+<script>
+function openMenu(){
+    document.getElementById("sidebar").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+
+function go(page){
+    window.location.href=page;
+}
+
+function logout(){
+    window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

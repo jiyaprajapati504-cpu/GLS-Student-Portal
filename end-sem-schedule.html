@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | End Semester Examination Schedule</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#002147;
+    --secondary:#005aa7;
+    --bg:#f2f4f8;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --header:#f9fbfe;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    background:var(--primary);
+    color:white;
+    padding:16px 32px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width: 100px;
+            background: white;
+            border-radius: 6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:21px;
+    font-weight:600;
+}
+
+.back-btn{
+    font-size:14px;
+    padding:7px 16px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,.65);
+    color:white;
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* PAGE */
+.page{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 24px;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.page-subtitle{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:30px;
+}
+
+/* NOTICE */
+.notice{
+    background:#fffbe6;
+    border-left:5px solid #f4c430;
+    padding:18px 22px;
+    border-radius:10px;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+/* CARD */
+.card{
+    background:var(--card);
+    border-radius:14px;
+    border:1px solid var(--border);
+    box-shadow:0 12px 28px rgba(0,0,0,.06);
+    margin-bottom:30px;
+}
+
+/* CARD HEADER */
+.card-header{
+    padding:18px 26px;
+    border-bottom:1px solid var(--border);
+    font-size:17px;
+    font-weight:600;
+    color:var(--primary);
+    background:var(--header);
+}
+
+/* CARD BODY */
+.card-body{
+    padding:24px 26px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:var(--header);
+}
+
+th, td{
+    padding:14px 16px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    text-align:left;
+}
+
+th{
+    font-weight:600;
+    color:var(--primary);
+}
+
+tbody tr:hover{
+    background:#f6f9ff;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .page-title{
+        font-size:24px;
+    }
+    table{
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS University">
+    <h1>End Semester Examination</h1>
+    <a href="circulars.html" class="back-btn">Back to Circulars</a>
+</header>
+
+<div class="page">
+
+    <div class="page-title">End Semester Examination Schedule – Semester IV</div>
+    <div class="page-subtitle">
+        B.Tech – Computer Science & Engineering | Academic Year 2025–26
+    </div>
+
+    <div class="notice">
+        Students are instructed to carefully read the examination schedule and
+        report any discrepancy to the Examination Cell within the stipulated time.
+        Attendance of all examinations is mandatory as per university regulations.
+    </div>
+
+    <!-- EXAM SCHEDULE -->
+    <div class="card">
+        <div class="card-header">Examination Timetable</div>
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject Code</th>
+                        <th>Subject Name</th>
+                        <th>Date</th>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Exam Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2601404</td>
+                        <td>Scripting Languages</td>
+                        <td>08 April 2026</td>
+                        <td>Tuesday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Theory</td>
+                    </tr>
+                    <tr>
+                        <td>2601405</td>
+                        <td>Practicals using Scripting Languages</td>
+                        <td>10 April 2026</td>
+                        <td>Thursday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Practical</td>
+                    </tr>
+                    <tr>
+                        <td>2601406</td>
+                        <td>Advanced Java</td>
+                        <td>12 April 2026</td>
+                        <td>Saturday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Theory</td>
+                    </tr>
+                    <tr>
+                        <td>2601407</td>
+                        <td>Programming in Advanced Java</td>
+                        <td>15 April 2026</td>
+                        <td>Tuesday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Practical</td>
+                    </tr>
+                    <tr>
+                        <td>2601402</td>
+                        <td>Formal Languages & Automata Theory</td>
+                        <td>17 April 2026</td>
+                        <td>Thursday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Theory</td>
+                    </tr>
+                    <tr>
+                        <td>2601408</td>
+                        <td>Cryptography & Information Security</td>
+                        <td>19 April 2026</td>
+                        <td>Saturday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Theory</td>
+                    </tr>
+                    <tr>
+                        <td>2601403</td>
+                        <td>Microprocessors and Microcontroller</td>
+                        <td>22 April 2026</td>
+                        <td>Tuesday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Theory</td>
+                    </tr>
+                    <tr>
+                        <td>2601401</td>
+                        <td>Differential Equations and Multivariate Calculus</td>
+                        <td>24 April 2026</td>
+                        <td>Thursday</td>
+                        <td>10:30 AM – 01:30 PM</td>
+                        <td>Theory</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- IMPORTANT INSTRUCTIONS -->
+    <div class="card">
+        <div class="card-header">Important Instructions</div>
+        <div class="card-body">
+            <ul>
+                <li>Students must report to the examination hall at least 30 minutes before the exam.</li>
+                <li>University ID card is mandatory for entry.</li>
+                <li>Use of unfair means will result in strict disciplinary action.</li>
+                <li>Mobile phones and electronic gadgets are strictly prohibited.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+© 2025 GLS University | Student Portal
+</footer>
+
+</body>
+</html>

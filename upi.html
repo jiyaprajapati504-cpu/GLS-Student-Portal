@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLS University | UPI Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#eef2f7,#f8fbff);
+            color:#333;
+        }
+
+        /* ================= HEADER ================= */
+        header{
+            background: linear-gradient(135deg,#002147,#005aa7);
+            padding:14px 30px;
+            color:white;
+            display:grid;
+            grid-template-columns:auto 1fr auto;
+            align-items:center;
+        }
+
+        header img{
+            width: 100px;
+            background: white;
+            
+        }
+
+        header h1{
+            text-align:center;
+            font-size:22px;
+        }
+
+        .back-btn{
+            border:1.5px solid white;
+            background:transparent;
+            color:white;
+            padding:7px 18px;
+            border-radius:20px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:white;
+            color:#002147;
+        }
+
+        /* ================= MAIN CARD ================= */
+        .upi-container{
+            max-width:900px;
+            margin:50px auto;
+            background:white;
+            border-radius:22px;
+            box-shadow:0 20px 45px rgba(0,0,0,0.12);
+            padding:40px;
+        }
+
+        .upi-container h2{
+            text-align:center;
+            font-size:28px;
+            color:#002147;
+            margin-bottom:10px;
+            text-decoration:underline;
+            text-underline-offset:6px;
+        }
+
+        .amount{
+            text-align:center;
+            font-size:22px;
+            font-weight:600;
+            color:#28a745;
+            margin-bottom:30px;
+        }
+
+        /* ================= GRID ================= */
+        .upi-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:35px;
+            align-items:center;
+        }
+
+        /* ================= DETAILS ================= */
+        .details p{
+            font-size:16px;
+            margin-bottom:14px;
+        }
+
+        .details span{
+            font-weight:600;
+            color:#002147;
+        }
+
+        /* ================= QR ================= */
+        .qr-box{
+            text-align:center;
+            padding:20px;
+            border:2px dashed #005aa7;
+            border-radius:18px;
+            background:#f7fbff;
+        }
+
+        .qr-box img{
+            width:220px;
+            margin-bottom:12px;
+        }
+
+        .qr-box p{
+            font-size:14px;
+            color:#555;
+        }
+
+        /* ================= PAY BUTTON ================= */
+        .pay-btn{
+            margin-top:35px;
+            width:100%;
+            background:linear-gradient(135deg,#28a745,#34d058);
+            color:white;
+            padding:16px;
+            font-size:18px;
+            border:none;
+            border-radius:30px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .pay-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 25px rgba(40,167,69,0.35);
+        }
+
+        /* ================= FOOTER ================= */
+        footer{
+            margin-top:50px;
+            background:#002147;
+            color:white;
+            text-align:center;
+            padding:16px;
+            font-size:14px;
+        }
+
+        footer span{
+            color:#00c6ff;
+        }
+
+        @media(max-width:768px){
+            .upi-grid{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <img src="logo.png" alt="GLS Logo">
+    <h1>UPI Payment</h1>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</header>
+
+<!-- ================= MAIN ================= -->
+<div class="upi-container">
+
+    <h2>Pay Using UPI</h2>
+
+    <div class="amount">
+        Amount to Pay: ₹1,58,500
+    </div>
+
+    <div class="upi-grid">
+
+        <!-- DETAILS -->
+        <div class="details">
+            <p><span>College Name:</span> GLS University</p>
+            <p><span>UPI ID:</span> glsuniversity@upi</p>
+            <p><span>Department:</span> Computer Science & Engineering</p>
+            <p><span>Semester:</span> Semester 3</p>
+            <p><span>Student Name:</span> Jiya Prajapati</p>
+            <p><span>Student ID:</span> B24CSE049</p>
+        </div>
+
+        <!-- QR -->
+        <div class="qr-box">
+            <img src="qr.jpeg" alt="GLS University UPI QR">
+            <p>Scan this QR using any UPI app</p>
+        </div>
+
+    </div>
+
+    <button class="pay-btn" onclick="processUPIPayment(this)">
+Pay ₹1,58,500
+</button>
+
+
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2025 <span>GLS University</span> | Secure UPI Payment
+</footer>
+
+<script>
+    function goBack(){
+        window.location.href = "paynow1.html";
+    }
+</script>
+<script>
+function processUPIPayment(btn){
+    const confirmPay = confirm(
+        "Confirm UPI payment of ₹1,58,500?\n\nDo not refresh or go back."
+    );
+    if(!confirmPay) return;
+
+    btn.disabled = true;
+    btn.innerText = "Processing Payment...";
+
+    setTimeout(()=>{
+        window.location.href = "final.html";
+    }, 2500);
+}
+</script>
+
+
+</body>
+</html>

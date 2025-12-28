@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Grievance Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= THEME ================= */
+:root{
+    --primary:#002147;
+    --secondary:#004b91;
+    --bg:#f2f4f8;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --muted:#6b7280;
+    --text:#1f2937;
+}
+
+/* ================= RESET ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= HEADER ================= */
+header{
+    background:var(--primary);
+    color:white;
+    padding:16px 32px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width: 100px;
+            background: white;
+            border-radius: 6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:.3px;
+}
+
+.back-btn{
+    font-size:14px;
+    padding:7px 16px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,.65);
+    color:white;
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* ================= LAYOUT ================= */
+.page{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 24px;
+}
+
+.page-title{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.page-subtitle{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:var(--card);
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+/* ================= SECTION ================= */
+.section{
+    padding:28px 32px;
+    border-bottom:1px solid var(--border);
+}
+
+.section:last-child{
+    border-bottom:none;
+}
+
+.section-title{
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:18px;
+    color:var(--primary);
+}
+
+/* ================= GRID ================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.grid-2{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.grid-3{
+    grid-template-columns:repeat(3,1fr);
+}
+
+/* ================= FORM ================= */
+label{
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:6px;
+    display:block;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:11px 12px;
+    font-size:14px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    background:#fff;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:var(--secondary);
+    outline:none;
+}
+
+input[readonly]{
+    background:#f5f7fb;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+/* ================= DECLARATION ================= */
+.declaration{
+    display:flex;
+    gap:12px;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* ================= ACTIONS ================= */
+.actions{
+    padding:24px 32px;
+    display:flex;
+    justify-content:flex-end;
+    gap:14px;
+    background:#f9fafc;
+}
+
+.btn{
+    padding:10px 26px;
+    font-size:14px;
+    font-weight:600;
+    border-radius:6px;
+    cursor:pointer;
+    border:1px solid transparent;
+}
+
+.primary{
+    background:var(--secondary);
+    color:white;
+}
+
+.primary:hover{
+    background:#003a73;
+}
+
+.secondary{
+    background:#e9edf5;
+    border:1px solid var(--border);
+}
+
+.secondary:hover{
+    background:#dde3ee;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    margin-top:50px;
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS University">
+    <h1>Grievance Management System</h1>
+    <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+</header>
+
+<div class="page">
+
+    <div class="page-title">Submit a Grievance</div>
+    <div class="page-subtitle">
+        Use this form to report academic, administrative, or facility-related issues.
+    </div>
+
+    <form onsubmit="return submitGrievance()">
+
+    <div class="card">
+
+        <!-- STUDENT INFO -->
+        <div class="section">
+            <div class="section-title">Student Information</div>
+            <div class="grid">
+                <div>
+                    <label>Student Name</label>
+                    <input type="text" value="Jiya Prajapati" readonly>
+                </div>
+                <div>
+                    <label>Student ID</label>
+                    <input type="text" value="B24CSE049" readonly>
+                </div>
+                <div>
+                    <label>Program</label>
+                    <input type="text" value="B.Tech – CSE" readonly>
+                </div>
+                <div>
+                    <label>Semester</label>
+                    <input type="text" value="4" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRIEVANCE DETAILS -->
+        <div class="section">
+            <div class="section-title">Grievance Details</div>
+
+            <div class="grid grid-2">
+                <div>
+                    <label>Category</label>
+                    <select required>
+                        <option value="">Select Category</option>
+                        <option>Academic</option>
+                        <option>Examination</option>
+                        <option>Attendance</option>
+                        <option>Fees</option>
+                        <option>Infrastructure</option>
+                        <option>Faculty / Staff</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Priority</label>
+                    <select required>
+                        <option value="">Select Priority</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-2" style="margin-top:20px;">
+                <div>
+                    <label>Grievance Subject</label>
+                    <input type="text" required>
+                </div>
+                <div>
+                    <label>Supporting Document (Optional)</label>
+                    <input type="file">
+                </div>
+            </div>
+
+            <div style="margin-top:20px;">
+                <label>Detailed Description</label>
+                <textarea required></textarea>
+            </div>
+        </div>
+
+        <!-- DECLARATION -->
+        <div class="section">
+            <div class="declaration">
+                <input type="checkbox" required>
+                <span>
+                    I confirm that the information provided is accurate and understand that
+                    the grievance will be reviewed by the concerned authority.
+                </span>
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+            <button type="button" class="btn secondary"
+                onclick="window.location.href='dashboard.html'">
+                Cancel
+            </button>
+            <button type="submit" class="btn primary">
+                Submit Grievance
+            </button>
+        </div>
+
+    </div>
+    </form>
+
+</div>
+
+<footer>
+© 2025 GLS University | Student Portal
+</footer>
+
+<script>
+function submitGrievance(){
+    alert("Grievance submitted successfully. You will be notified once it is reviewed.");
+    return true;
+}
+</script>
+
+</body>
+</html>

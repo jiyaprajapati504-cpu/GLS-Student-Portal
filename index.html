@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Student Portal Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* LOGIN CARD */
+.login-container{
+    width:400px;
+    padding:38px 35px;
+    background:rgba(255,255,255,0.12);
+    border-radius:18px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 20px 45px rgba(0,0,0,.45);
+    color:#fff;
+    animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* LOGO */
+.logo{
+    text-align:center;
+    margin-bottom:18px;
+}
+.logo img{
+    width:95px;
+}
+
+/* TITLE */
+.login-container h1{
+    text-align:center;
+    font-size:25px;
+    margin-bottom:6px;
+}
+.login-container p{
+    text-align:center;
+    font-size:14px;
+    opacity:.85;
+    margin-bottom:28px;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:20px;
+}
+label{
+    display:block;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+input{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    font-size:14px;
+    background:rgba(255,255,255,.9);
+}
+
+input:focus{
+    outline:2px solid #00c6ff;
+}
+
+/* PASSWORD FIELD */
+.password-box{
+    position:relative;
+}
+.toggle-pass{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:14px;
+    color:#333;
+}
+
+/* ERROR */
+.error{
+    font-size:12px;
+    color:#ffb4b4;
+    margin-top:6px;
+    display:none;
+}
+
+/* FORGOT */
+.forgot{
+    text-align:right;
+    font-size:13px;
+    margin-top:-8px;
+    margin-bottom:18px;
+}
+.forgot a{
+    color:#00c6ff;
+    text-decoration:none;
+}
+.forgot a:hover{
+    text-decoration:underline;
+}
+
+/* BUTTON */
+.login-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+.login-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+}
+
+/* SUCCESS */
+.success{
+    display:none;
+    margin-top:15px;
+    text-align:center;
+    color:#9cffb4;
+    font-size:14px;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:22px;
+    text-align:center;
+    font-size:13px;
+    opacity:.85;
+}
+.footer span{
+    color:#00c6ff;
+}
+
+@media(max-width:420px){
+    .login-container{width:92%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <img src="logo.png" alt="GLS University">
+    </div>
+
+    <h1>GLS University</h1>
+    <p>Student Portal Login</p>
+
+    <form onsubmit="return validateLogin()">
+
+        <div class="form-group">
+            <label>Email / Enrollment ID</label>
+            <input type="text" id="username" placeholder="Enter email or ID">
+            <div class="error" id="userError">Username is required</div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <div class="password-box">
+                <input type="password" id="password" placeholder="Enter password">
+                <span class="toggle-pass" onclick="togglePassword()">👁</span>
+            </div>
+            <div class="error" id="passError">
+                Min 8 chars, 1 uppercase, 1 number & 1 special character
+            </div>
+        </div>
+
+        <div class="forgot">
+            <a href="forgot-pass.html">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div class="success" id="successMsg">
+            Login successful. Redirecting...
+        </div>
+
+    </form>
+
+    <div class="footer">
+        © 2025 <span>GLS University</span> | Student Portal
+    </div>
+</div>
+
+<script>
+function togglePassword(){
+    const pass=document.getElementById("password");
+    pass.type = pass.type==="password" ? "text" : "password";
+}
+
+function validateLogin(){
+    const user=document.getElementById("username").value.trim();
+    const pass=document.getElementById("password").value;
+
+    const uErr=document.getElementById("userError");
+    const pErr=document.getElementById("passError");
+    const success=document.getElementById("successMsg");
+
+    uErr.style.display=pErr.style.display="none";
+
+    if(user===""){
+        uErr.style.display="block";
+        return false;
+    }
+
+    const pattern=/^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    if(!pattern.test(pass)){
+        pErr.style.display="block";
+        return false;
+    }
+
+    success.style.display="block";
+
+    setTimeout(()=>{
+        window.location.href="dashboard.html";
+    },1200);
+
+    return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Pay Fees</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef2f7,#f8fbff);
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#002147,#005aa7);
+    padding:14px 30px;
+    color:white;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width:100px;
+    background:white;
+    border-radius:6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:22px;
+}
+
+.back-btn{
+    border:1.5px solid white;
+    background:transparent;
+    color:white;
+    padding:7px 18px;
+    border-radius:20px;
+    cursor:pointer;
+}
+.back-btn:hover{
+    background:white;
+    color:#002147;
+}
+
+/* MAIN */
+.container{
+    max-width:900px;
+    margin:50px auto;
+    background:white;
+    padding:40px;
+    border-radius:22px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.12);
+}
+
+.container h2{
+    text-align:center;
+    font-size:28px;
+    color:#002147;
+    margin-bottom:10px;
+    text-decoration:underline;
+    text-underline-offset:6px;
+}
+
+.amount{
+    text-align:center;
+    font-size:22px;
+    font-weight:600;
+    color:#28a745;
+    margin-bottom:30px;
+}
+
+form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.form-group input,
+.form-group select{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+.full{
+    grid-column:1 / -1;
+}
+
+.pay-btn{
+    grid-column:1 / -1;
+    background:linear-gradient(135deg,#28a745,#34d058);
+    color:white;
+    padding:16px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:10px;
+}
+.pay-btn:hover{
+    box-shadow:0 10px 25px rgba(40,167,69,0.35);
+}
+
+/* FOOTER */
+footer{
+    margin-top:50px;
+    background:#002147;
+    color:white;
+    text-align:center;
+    padding:16px;
+}
+footer span{
+    color:#00c6ff;
+}
+
+@media(max-width:700px){
+    form{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png">
+    <h1>Pay Fees</h1>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</header>
+
+<div class="container">
+
+<h2>Semester 3 Fee Payment</h2>
+
+<div class="amount">Payable Amount: ₹1,58,500</div>
+
+<form onsubmit="return proceedToPay()">
+
+    <div class="form-group">
+        <label>Student Name</label>
+        <input value="Jiya Prajapati" readonly>
+    </div>
+
+    <div class="form-group">
+        <label>Student ID</label>
+        <input value="B24CSE049" readonly>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email" required>
+    </div>
+
+    <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="10-digit mobile number"
+               pattern="[0-9]{10}" required>
+    </div>
+
+    <div class="form-group full">
+        <label>Select Payment Method</label>
+        <select id="paymentMethod" required>
+            <option value="">Choose Payment Method</option>
+            <option value="upi.html">UPI</option>
+            <option value="debitcard.html">Debit Card</option>
+            <option value="creditcard.html">Credit Card</option>
+            <option value="netbanking.html">Net Banking</option>
+        </select>
+    </div>
+
+    <button type="submit" class="pay-btn">
+        Proceed to Pay ₹1,58,500
+    </button>
+
+</form>
+
+</div>
+
+<footer>
+    © 2025 <span>GLS University</span> | Secure Payment Portal
+</footer>
+
+<script>
+function goBack(){
+    window.location.href="payfees.html";
+}
+
+function proceedToPay(){
+    const method=document.getElementById("paymentMethod").value;
+
+    if(method===""){
+        alert("Please select a payment method");
+        return false;
+    }
+
+    const confirmPay = confirm(
+        "You will be redirected to the selected payment gateway.\n\nProceed?"
+    );
+
+    if(!confirmPay) return false;
+
+    window.location.href=method;
+    return false;
+}
+</script>
+
+</body>
+</html>

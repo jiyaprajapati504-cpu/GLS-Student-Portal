@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | System Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="theme.js"></script>
+
+<style>
+:root{
+    --primary:#002147;
+    --secondary:#005aa7;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --danger:#b91c1c;
+    --success:#16a34a;
+}
+
+/* DARK MODE */
+body.dark{
+    --primary:#020617;
+    --secondary:#1e293b;
+    --bg:#020617;
+    --card:#020617;
+    --border:#1e293b;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+}
+
+/* LIGHT MODE */
+body.light{
+    --primary:#ffffff;
+    --secondary:#e5e7eb;
+    --bg:#f9fafb;
+    --card:#ffffff;
+    --border:#e5e7eb;
+    --text:#111827;
+    --muted:#4b5563;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#002147,#00152e);
+    color:white;
+    padding:16px 32px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width:100px;
+    background:white;
+    border-radius:6px;
+}
+
+header h1{
+    text-align:center;
+    font-size:22px;
+}
+
+.back-btn{
+    color:white;
+    padding:8px 18px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.7);
+    text-decoration:none;
+}
+.back-btn:hover{
+    background:white;
+    color:#002147;
+}
+
+/* PAGE */
+.page{
+    max-width:1300px;
+    margin:40px auto;
+    padding:0 24px;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:600;
+}
+.page-subtitle{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:30px;
+}
+
+/* GRID */
+.settings-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:28px;
+}
+
+/* CARD */
+.card{
+    background:var(--card);
+    border-radius:18px;
+    border:1px solid var(--border);
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.card-header{
+    padding:18px 22px;
+    border-bottom:1px solid var(--border);
+    font-weight:600;
+    font-size:16px;
+    color:var(--primary);
+}
+
+.card-body{
+    padding:22px;
+}
+
+/* FORM */
+.field{
+    margin-bottom:16px;
+}
+.field label{
+    font-size:13px;
+    font-weight:600;
+}
+.field input{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* BUTTONS */
+.btn{
+    padding:10px 18px;
+    border-radius:8px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-primary{
+    background:var(--secondary);
+    color:white;
+}
+.btn-primary:hover{ background:#003a73; }
+
+.btn-danger{
+    background:var(--danger);
+    color:white;
+}
+.btn-danger:hover{ background:#7f1d1d; }
+
+/* TOGGLE */
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+/* STATUS */
+.status{
+    font-size:13px;
+    margin-top:10px;
+    display:none;
+}
+.status.success{ color:var(--success); }
+.status.error{ color:var(--danger); }
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    background:#002147;
+    color:white;
+    text-align:center;
+    padding:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png">
+    <h1>System Settings</h1>
+    <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+</header>
+
+<div class="page">
+    <div class="page-title">Portal Settings</div>
+    <div class="page-subtitle">Manage your account & system preferences</div>
+
+    <div class="settings-grid">
+
+        <!-- ACCOUNT -->
+        <div class="card">
+            <div class="card-header">Account Information</div>
+            <div class="card-body">
+                <div class="field">
+                    <label>Student Name</label>
+                    <input value="Jiya Prajapati">
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input value="jiyaprajapati504@gmail.com">
+                </div>
+                <button class="btn btn-primary">Update Profile</button>
+            </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="card">
+            <div class="card-header">Security</div>
+            <div class="card-body">
+                <div class="field">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPass">
+                </div>
+                <div class="field">
+                    <label>New Password</label>
+                    <input type="password" id="newPass">
+                </div>
+                <button class="btn btn-primary" onclick="changePassword()">Change Password</button>
+                <div id="passStatus" class="status"></div>
+            </div>
+        </div>
+
+        <!-- APPEARANCE -->
+        <div class="card">
+            <div class="card-header">Appearance</div>
+            <div class="card-body">
+                <label>Theme</label>
+                <select onchange="setTheme(this.value)">
+                    <option value="default">System Default</option>
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SYSTEM -->
+        <div class="card">
+            <div class="card-header">System Control</div>
+            <div class="card-body">
+                <button class="btn btn-danger" style="width:100%;" onclick="logoutAll()">
+                    Logout From All Devices
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>© 2025 GLS University | Student Portal</footer>
+
+<script>
+function changePassword(){
+    const cur=document.getElementById("currentPass").value.trim();
+    const nw=document.getElementById("newPass").value.trim();
+    const st=document.getElementById("passStatus");
+
+    st.style.display="block";
+
+    if(cur==="" || nw===""){
+        st.textContent="Both current and new password are required.";
+        st.className="status error";
+        return;
+    }
+
+    st.textContent="Password updated successfully.";
+    st.className="status success";
+}
+
+function logoutAll(){
+    window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

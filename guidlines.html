@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLS University | Examination Guidelines</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --primary:#002147;
+    --secondary:#005aa7;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --border:#d6dbe3;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --notice:#eef5ff;
+}
+
+/* DARK MODE SUPPORT */
+body.dark{
+    --bg:#0f172a;
+    --card:#111827;
+    --border:#1f2937;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --notice:#1e293b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= HEADER ================= */
+header{
+    background:linear-gradient(135deg,var(--primary),#00152e);
+    color:white;
+    padding:16px 32px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+}
+
+header img{
+    width: 100px;
+            background: white;
+            border-radius: 6px;
+}
+
+header h1{
+    font-size:22px;
+    text-align:center;
+    font-weight:600;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:white;
+    padding:8px 18px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.7);
+    font-size:14px;
+}
+
+.back-btn:hover{
+    background:white;
+    color:var(--primary);
+}
+
+/* ================= PAGE ================= */
+.page{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 24px 60px;
+}
+
+.page-title{
+    font-size:30px;
+    font-weight:600;
+}
+
+.page-subtitle{
+    font-size:14px;
+    color:var(--muted);
+    margin:6px 0 28px;
+}
+
+/* ================= DOCUMENT INFO ================= */
+.doc-info{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px 24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:32px;
+}
+
+.doc-info div{
+    font-size:14px;
+}
+
+/* ================= SECTION ================= */
+.section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:26px 30px;
+    margin-bottom:26px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.section h2{
+    font-size:20px;
+    margin-bottom:14px;
+    color:var(--primary);
+    border-left:4px solid var(--secondary);
+    padding-left:12px;
+}
+
+.section ul{
+    padding-left:22px;
+}
+
+.section li{
+    margin-bottom:12px;
+    line-height:1.65;
+    font-size:15px;
+}
+
+/* ================= NOTICE ================= */
+.notice{
+    background:var(--notice);
+    border-left:6px solid #f59e0b;
+    border-left:6px solid var(--secondary);
+    padding:20px 24px;
+    border-radius:14px;
+    font-size:15px;
+}
+
+.notice strong{
+    display:block;
+    margin-bottom:6px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="GLS University">
+    <h1>University Examination Guidelines</h1>
+    <a href="circulars.html" class="back-btn">Back to Circular</a>
+</header>
+
+<div class="page">
+
+    <div class="page-title">Guidelines for Internal & End Semester Examination</div>
+    <div class="page-subtitle">
+        Official circular issued by GLS University – Academic & Examination Cell
+    </div>
+
+    <!-- DOCUMENT INFO -->
+    <div class="doc-info">
+        <div><strong>Applicable Program:</strong> B.Tech (All Branches)</div>
+        <div><strong>Semester:</strong> IV</div>
+        <div><strong>Issued By:</strong> Examination Department, GLS University</div>
+        <div><strong>Effective From:</strong> December 2025</div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+        <h2>General Examination Instructions</h2>
+        <ul>
+            <li>Students must report to the examination hall at least 30 minutes before the scheduled time.</li>
+            <li>Carrying a valid GLS University Identity Card is mandatory.</li>
+            <li>Use of mobile phones, smart watches, or electronic gadgets is strictly prohibited.</li>
+            <li>Students must occupy seats as per the seating arrangement displayed.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+        <h2>End Semester Examination Rules</h2>
+        <ul>
+            <li>Examinations will be conducted strictly as per the published timetable.</li>
+            <li>Any unfair means will result in cancellation of examination.</li>
+            <li>Students must submit answer books before leaving the hall.</li>
+            <li>No re-examination requests will be entertained.</li>
+        </ul>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+        <h2>Internal Assessment & Submission Guidelines</h2>
+        <ul>
+            <li>All internal assessments must be submitted within prescribed deadlines.</li>
+            <li>Plagiarism or copied work will be awarded zero marks.</li>
+            <li>Late submission may attract penalty as per university policy.</li>
+        </ul>
+    </div>
+
+    <!-- NOTICE -->
+    <div class="notice">
+        <strong>Important Notice</strong>
+        These guidelines are mandatory for all students of GLS University.
+        Any violation may lead to disciplinary action including cancellation of examination.
+    </div>
+
+</div>
+
+<footer>
+© 2025 GLS University | Student Portal
+</footer>
+
+<script src="theme.js"></script>
+</body>
+</html>

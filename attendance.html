@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLS University | Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: linear-gradient(135deg, #002147, #005aa7);
+            padding: 14px 30px;
+            color: white;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+        }
+
+        header img {
+            width: 100px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .back-btn {
+            border: 1.5px solid white;
+            background: transparent;
+            color: white;
+            padding: 7px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #002147;
+        }
+
+        /* ================= CONTENT ================= */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .container h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #002147;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #005aa7, #00c6ff);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            font-size: 15px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f1f6fb;
+        }
+
+        .percent {
+            font-weight: 600;
+        }
+
+        .good {
+            color: green;
+        }
+
+        /* ================= GROSS ================= */
+        .gross-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-left: 6px solid #005aa7;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            margin-top: 50px;
+            background: #002147;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #00c6ff;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+    
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <img src="logo.png" alt="GLS Logo">
+    <h1>Attendance Report</h1>
+    <button class="back-btn" onclick="goBack()">Back to home </button>
+</header>
+
+<!-- ================= MAIN ================= -->
+<div class="container">
+    <h2>Semester Attendance Details</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Name</th>
+                <th>Subject Code</th>
+                <th>Total Lectures</th>
+                <th>Attended</th>
+                <th>Attendance %</th>
+            </tr>
+        </thead>
+        <tbody id="attendanceBody"></tbody>
+    </table>
+
+    <div class="gross-box">
+        <strong>Gross Attendance :</strong>
+        <span id="grossAttendance">0%</span>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2025 <span>GLS University</span> | Attendance Module
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script >
+    const subjects = [
+        { name: "Scripting Languages", code: "2601404", total: 40, attended: 30 },
+        { name: "Practicals Using Scripting Languages", code: "2601405", total: 36, attended: 28 },
+        { name: "Advance Java", code: "2601406", total: 42, attended: 32 },
+        { name: "Programming in Advance Java", code: "2601407", total: 38, attended: 29 },
+        { name: "Formal Languages & Automata Theory", code: "2601402", total: 40, attended: 31 },
+        { name: "Cryptography & Information Security", code: "2601408", total: 44, attended: 34 },
+        { name: "Microprocessors and Microcontroller", code: "2601403", total: 40, attended: 30 },
+        { name: "Differential Equations & Multivariate Calculus", code: "2601401", total: 42, attended: 32 }
+    ];
+
+    let totalLectures = 0;
+    let totalAttended = 0;
+
+    const tbody = document.getElementById("attendanceBody");
+
+    subjects.forEach(sub => {
+        const percent = ((sub.attended / sub.total) * 100).toFixed(2);
+
+        totalLectures += sub.total;
+        totalAttended += sub.attended;
+
+        const row = `
+            <tr>
+                <td>${sub.name}</td>
+                <td>${sub.code}</td>
+                <td>${sub.total}</td>
+                <td>${sub.attended}</td>
+                <td class="percent good">${percent}%</td>
+            </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+
+    const gross = ((totalAttended / totalLectures) * 100).toFixed(2);
+    document.getElementById("grossAttendance").innerText = gross + "%";
+
+    function goBack() {
+        window.location.href = "dashboard.html";
+    }
+    
+</script>
+
+
+</body>
+</html>

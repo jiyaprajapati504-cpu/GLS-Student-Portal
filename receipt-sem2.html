@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLS University | Fee Receipt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f2f5f9;
+            padding: 40px;
+            color: #333;
+        }
+
+        /* ================= RECEIPT CONTAINER ================= */
+        .receipt {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+        }
+
+        /* ================= HEADER ================= */
+        .receipt-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 2px solid #e5e9f0;
+            padding-bottom: 20px;
+        }
+
+        .receipt-header img {
+            width: 100px;
+            background: white;
+        }
+
+        .receipt-header h1 {
+            font-size: 26px;
+            color: #002147;
+            letter-spacing: 0.5px;
+        }
+
+        .receipt-header p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* ================= STUDENT INFO ================= */
+        .info {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .info div p {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .info span {
+            font-weight: 600;
+            color: #002147;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 35px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #005aa7, #00c6ff);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border: 1px solid #dcdcdc;
+        }
+
+        th {
+            font-size: 15px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7f9fc;
+        }
+
+        .total-row {
+            background: #eef6ff;
+            font-weight: bold;
+            color: #002147;
+        }
+
+        /* ================= NOTE ================= */
+        .note {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* ================= BUTTON ================= */
+        .btn-box {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .back-btn {
+            background: #005aa7;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #003f7d;
+        }
+
+        @media (max-width: 700px) {
+            .info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <!-- ================= HEADER ================= -->
+    <div class="receipt-header">
+        <img src="logo.png" alt="GLS University Logo">
+        <div>
+            <h1>GLS University – Fee Receipt</h1>
+            <p>Official Payment Acknowledgement</p>
+        </div>
+    </div>
+
+    <!-- ================= STUDENT DETAILS ================= -->
+    <div class="info">
+        <div>
+            <p><span>Student Name:</span> Jiya Prajapati</p>
+            <p><span>Student ID:</span> B24CSE049</p>
+            <p><span>Program:</span> B.Tech in Computer Science & Engineering</p>
+            <p><span>Semester:</span> 2</p>
+        </div>
+
+        <div>
+            <p><span>Date of Payment:</span> 20 January 2025</p>
+            <p><span>Payment Mode:</span> UPI</p>
+            <p><span>Transaction ID:</span> GLSUPI69724158</p>
+            <p><span>Payment Status:</span> Successful</p>
+        </div>
+    </div>
+
+    <!-- ================= FEE TABLE ================= -->
+    <table>
+        <thead>
+            <tr>
+                <th>Fee Description</th>
+                <th>Amount (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Tuition Fee</td>
+                <td>₹1,54,000</td>
+            </tr>
+            <tr>
+                <td>Library Fee</td>
+                <td>₹1,000</td>
+            </tr>
+            <tr>
+                <td>Examination Fee</td>
+                <td>₹3,500</td>
+            </tr>
+            <tr class="total-row">
+                <td>Total Amount Paid</td>
+                <td>₹1,58,500</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ================= NOTE ================= -->
+    <div class="note">
+        This is a system-generated receipt and does not require a physical signature.
+    </div>
+
+    <!-- ================= BUTTON ================= -->
+    <div class="btn-box">
+        <button class="back-btn" onclick="goBack()">← Back to Dashboard</button>
+    </div>
+
+</div>
+
+<script>
+    function goBack() {
+        window.location.href = "dashboard.html";
+    }
+</script>
+
+</body>
+</html>
